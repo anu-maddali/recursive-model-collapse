@@ -37,3 +37,18 @@ Without retaining the original training data, pixel variance approached zero and
 ## Limitations and Future Work
 
 The simplified dataset and model architecture limit the extent to which these findings can be generalized to larger generative models. Additionally, the anchored training dataset grows with each generation, making it difficult to isolate the effect of retaining original data from the effect of increasing dataset size. Future work could extend this experiment to more complex datasets, control for training dataset size, and investigate whether similar patterns emerge in other generative model architectures.
+
+## Running the Notebook
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Open `recursive_vae_experiment.ipynb` in Jupyter Notebook or Google Colab and execute the cells sequentially. GPU acceleration is recommended due to the computational requirements of recursive training (used T4 GPU). The notebook was originally developed in Google Colab and has since been updated to support local execution. The revised implementation has been tested through Generation 0 in both experimental conditions.
+
+## Research Paper
+
+The full experimental results, figures, and discussion are available in the research paper in the repo. 
+
