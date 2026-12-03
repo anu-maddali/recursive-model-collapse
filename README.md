@@ -1,10 +1,10 @@
 # Recursive Training in Generative Models 
 Anu Maddali | Tufts University | May 2026
 
-# Background Info 
+## Background
 AI-generated content is becoming increasingly prevalent online, raising concerns about the degradation of information quality and the spread of misinformation. As more synthetic content circulates online, future generative models may increasingly be trained on data produced by earlier models. The goal of this project is to understand how this feedback loop affects the diversity of generated outputs over time and whether retaining the original training data can mitigate potential model collapse.
 
-# Experiment 
+## Experiment 
 To examine the effects of recursive training, I constructed a balanced dataset of 60,000 grayscale images consisting of 30,000 A's and 30,000 X's. Each image is 28 × 28 pixels, with no variation within either class. The dataset was intentionally simplified to examine how diversity changes across generations. I implemented a variational autoencoder (VAE) in PyTorch with a 20-dimensional latent space and tested two recursive training conditions:
 - **Anchored:** Each generation is trained on the original dataset and the accumulated synthetic outputs of all previous generations.
 - **Unanchored:** After Generation 0, each generation is trained exclusively on the synthetic outputs of the preceding generation.
@@ -16,7 +16,7 @@ To measure changes in data diversity, I tracked four metrics across generations:
 - **Latent space volume:** Tracks changes in the learned latent representation.
 - **Edge density:** Measures changes in image sharpness.
 
-# Results
+## Results
 
 | Metric | Anchored | Unanchored |
 |---|---:|---:|
